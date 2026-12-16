@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORGANIVA — Organize Your Life</title>
+<meta name="description" content="Minimalist digital planners to help you organize your money, goals and everyday life.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #f5f1e9;
+  --white: #fffdf9;
+  --ink: #292720;
+  --muted: #81796e;
+  --beige: #e7ded0;
+  --accent: #a58d70;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--beige);
+}
+.logo {
+  font-size: 25px;
+  letter-spacing: 5px;
+  font-weight: 600;
+}
+nav { display: flex; gap: 30px; }
+nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+nav a:hover { color: var(--accent); }
+.hero {
+  padding: 110px 8% 100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 6vw, 78px);
+  line-height: 1.08;
+  font-weight: 500;
+}
+.hero p {
+  margin-top: 25px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 430px;
+}
+.btn {
+  display: inline-block;
+  margin-top: 32px;
+  background: var(--ink);
+  color: white;
+  padding: 17px 30px;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .25s;
+}
+.btn:hover { background: var(--accent); }
+.visual {
+  min-height: 390px;
+  background: #e8dfd2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+}
+.mockup {
+  background: var(--white);
+  padding: 35px;
+  width: 100%;
+  max-width: 390px;
+  box-shadow: 0 20px 60px #7d6c5520;
+}
+.mockup h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+.mockup small { color: var(--muted); }
+.progress {
+  height: 7px;
+  background: var(--beige);
+  margin: 12px 0 22px;
+}
+.progress span {
+  display: block;
+  width: 65%;
+  height: 100%;
+  background: var(--accent);
+}
+.mock-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-top: 1px solid var(--beige);
+  font-size: 12px;
+}
+section { padding: 90px 8%; }
+.section-head { text-align: center; margin-bottom: 45px; }
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  font-weight: 500;
+}
+.section-head p { color: var(--muted); margin-top: 12px; }
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+.product {
+  background: var(--white);
+  padding: 18px;
+}
+.product-image {
+  min-height: 200px;
+  background: #eee6da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+.product-image div {
+  background: var(--white);
+  width: 100%;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 10px 25px #0000000c;
+}
+.product-image strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+.product h3 { margin-top: 20px; font-size: 16px; }
+.product p { color: var(--muted); font-size: 12px; margin-top: 8px; line-height: 1.7; }
+.price { margin-top: 17px; font-weight: 600; }
+.product a {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  background: var(--ink);
+  padding: 14px;
+  margin-top: 16px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.about {
+  background: #e9e1d5;
+  text-align: center;
+}
+.about p {
+  max-width: 650px;
+  margin: 20px auto 0;
+  line-height: 1.9;
+  color: var(--muted);
+}
+footer {
+  padding: 40px 8%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 11px;
+}
+@media(max-width:750px) {
+  header { height: auto; padding: 24px 6%; flex-direction: column; gap: 20px; }
+  nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+  nav a { font-size: 9px; }
+  .hero { grid-template-columns: 1fr; padding: 70px 7%; gap: 40px; }
+  .products { grid-template-columns: 1fr; }
+  section { padding: 65px 7%; }
+  h2 { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ORGANIVA.</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#shop">SHOP</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">A MORE ORGANIZED LIFE</div>
+    <h1>Make room<br>for what<br>matters.</h1>
+    <p>Thoughtfully designed digital planners to bring clarity to your finances, goals and everyday life.</p>
+    <a class="btn" href="#shop">EXPLORE PRODUCTS</a>
+  </div>
+  <div class="visual">
+    <div class="mockup">
+      <small>YOUR FINANCIAL OVERVIEW</small>
+      <h3>Savings Tracker</h3>
+      <p>Holiday Fund</p>
+      <div class="progress"><span></span></div>
+      <div class="mock-row"><span>Saved</span><strong>1,300 zł</strong></div>
+      <div class="mock-row"><span>Target</span><strong>2,000 zł</strong></div>
+      <div class="mock-row"><span>Progress</span><strong>65%</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="section-head">
+    <div class="eyebrow">THE ORGANIVA COLLECTION</div>
+    <h2>Designed for your life.</h2>
+    <p>Simple tools. Clear goals. Better habits.</p>
+  </div>
+
+  <div class="products">
+    <article class="product">
+      <div class="product-image"><div><strong>Savings</strong><small>TRACK YOUR GOALS</small></div></div>
+      <h3>Savings Tracker</h3>
+      <p>Track your savings, organize your goals and follow your progress.</p>
+      <div class="price">Coming soon</div>
+      <a href="#contact">DISCOVER</a>
+    </article>
+    <article class="product">
+      <div class="product-image"><div><strong>Monthly</strong><small>MASTER YOUR MONEY</small></div></div>
+      <h3>Monthly Budget Planner</h3>
+      <p>Understand your income, expenses and monthly budget.</p>
+      <div class="price">Coming soon</div>
+      <a href="#contact">COMING SOON</a>
+    </article>
+    <article class="product">
+      <div class="product-image"><div><strong>Wedding</strong><small>PLAN WITH EASE</small></div></div>
+      <h3>Wedding Budget Planner</h3>
+      <p>Keep wedding expenses, plans and details organized.</p>
+      <div class="price">Coming soon</div>
+      <a href="#contact">COMING SOON</a>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="eyebrow">OUR PHILOSOPHY</div>
+  <h2>Less chaos. More clarity.</h2>
+  <p>ORGANIVA creates simple, elegant digital tools that help you take control of your plans, your money and your everyday decisions.</p>
+</section>
+</main>
+
+<footer id="contact">
+  <div>© 2026 ORGANIVA. All rights reserved.</div>
+  <div>Thoughtfully made for everyday life.</div>
+</footer>
+
+</body>
+</html>
