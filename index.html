@@ -4,282 +4,1239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ORGANIVA — Organize Your Life</title>
-<meta name="description" content="Minimalist digital planners to help you organize your money, goals and everyday life.">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+<meta name="theme-color" content="#f7f4ee">
+<meta name="description" content="ORGANIVA creates elegant digital planners for your finances, goals and everyday life. Less chaos. More clarity.">
+<title>ORGANIVA — Less chaos. More clarity.</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
 :root {
-  --bg: #f5f1e9;
-  --white: #fffdf9;
+  --bg: #f7f4ee;
+  --surface: #fffefa;
+  --surface2: #eee8dd;
   --ink: #292720;
-  --muted: #81796e;
-  --beige: #e7ded0;
-  --accent: #a58d70;
+  --muted: #827a70;
+  --gold: #a68e6d;
+  --gold-light: #d3c2a9;
+  --line: #e7e0d5;
+  --dark: #292720;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', Arial, sans-serif;
+  --shadow: 0 25px 70px rgba(58,45,29,.08);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 html { scroll-behavior: smooth; }
+
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--sans);
+  overflow-x: hidden;
 }
-header {
-  height: 85px;
+
+a { color: inherit; }
+
+button { font: inherit; }
+
+.announcement {
+  background: var(--dark);
+  color: #eee7dc;
+  text-align: center;
+  padding: 11px 15px;
+  font-size: 9px;
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 84px;
   padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--beige);
+  background: rgba(247,244,238,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--line);
 }
+
 .logo {
-  font-size: 25px;
-  letter-spacing: 5px;
-  font-weight: 600;
-}
-nav { display: flex; gap: 30px; }
-nav a {
   text-decoration: none;
-  color: var(--ink);
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 5px;
 }
-nav a:hover { color: var(--accent); }
+
+.logo span { color: var(--gold); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav a {
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #655e54;
+  transition: color .25s;
+}
+
+.nav a:hover { color: var(--gold); }
+
+.nav .nav-cta {
+  background: var(--dark);
+  color: white;
+  padding: 15px 23px;
+}
+
+.nav .nav-cta:hover {
+  background: var(--gold);
+  color: white;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
 .hero {
-  padding: 110px 8% 100px;
+  min-height: 690px;
+  padding: 90px 8%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px;
   align-items: center;
+  gap: 75px;
 }
+
 .eyebrow {
-  color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 4px;
-  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(48px, 6vw, 78px);
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(55px, 6.5vw, 88px);
   line-height: 1.08;
-  font-weight: 500;
+  letter-spacing: -2px;
+  margin-top: 30px;
 }
-.hero p {
+
+.hero h1 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.hero-copy {
+  max-width: 430px;
   margin-top: 25px;
   color: var(--muted);
-  line-height: 1.9;
-  max-width: 430px;
+  font-size: 14px;
+  line-height: 2;
 }
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
 .btn {
-  display: inline-block;
-  margin-top: 32px;
-  background: var(--ink);
-  color: white;
-  padding: 17px 30px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 17px 27px;
   text-decoration: none;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 2px;
-  transition: .25s;
+  text-transform: uppercase;
+  border: 1px solid var(--dark);
+  transition: .3s;
+  cursor: pointer;
 }
-.btn:hover { background: var(--accent); }
-.visual {
-  min-height: 390px;
-  background: #e8dfd2;
+
+.btn-dark {
+  background: var(--dark);
+  color: white;
+}
+
+.btn-dark:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.btn-outline:hover {
+  background: var(--dark);
+  color: white;
+}
+
+.hero-note {
+  margin-top: 28px;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 470px;
+  background: #eae2d6;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 35px;
 }
-.mockup {
-  background: var(--white);
-  padding: 35px;
+
+.visual-decoration {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(166,142,109,.35);
+  border-radius: 50%;
+  right: -40px;
+  top: -40px;
+}
+
+.dashboard {
+  position: relative;
   width: 100%;
-  max-width: 390px;
-  box-shadow: 0 20px 60px #7d6c5520;
+  max-width: 430px;
+  padding: 30px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transform: rotate(-2deg);
+  transition: transform .5s;
 }
-.mockup h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  margin-bottom: 8px;
+
+.hero-visual:hover .dashboard {
+  transform: rotate(0deg) translateY(-5px);
 }
-.mockup small { color: var(--muted); }
-.progress {
-  height: 7px;
-  background: var(--beige);
-  margin: 12px 0 22px;
-}
-.progress span {
-  display: block;
-  width: 65%;
-  height: 100%;
-  background: var(--accent);
-}
-.mock-row {
+
+.dash-top {
   display: flex;
   justify-content: space-between;
-  padding: 15px 0;
-  border-top: 1px solid var(--beige);
-  font-size: 12px;
+  align-items: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
 }
-section { padding: 90px 8%; }
-.section-head { text-align: center; margin-bottom: 45px; }
-h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 43px;
+
+.dash-brand {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.dash-tag {
+  font-size: 8px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.dash-heading {
+  margin-top: 28px;
+  font-family: var(--serif);
+  font-size: 30px;
+}
+
+.dash-sub {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.dash-total {
+  margin-top: 28px;
+  padding: 22px;
+  background: var(--bg);
+}
+
+.dash-total small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.dash-total strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 35px;
+  margin-top: 8px;
   font-weight: 500;
 }
-.section-head p { color: var(--muted); margin-top: 12px; }
+
+.dash-total span {
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.goal {
+  margin-top: 23px;
+}
+
+.goal-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+
+.goal-info span:last-child { color: var(--muted); }
+
+.track {
+  height: 6px;
+  background: var(--surface2);
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+
+.dash-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 23px;
+  margin-top: 23px;
+  border-top: 1px solid var(--line);
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.float-card {
+  position: absolute;
+  bottom: 20px;
+  right: -25px;
+  background: var(--surface);
+  padding: 17px 22px;
+  box-shadow: var(--shadow);
+  font-size: 10px;
+}
+
+.float-card strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 21px;
+  color: var(--gold);
+  margin-top: 5px;
+}
+
+.trust-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 8%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.trust-item {
+  text-align: center;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.trust-item strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-bottom: 5px;
+}
+
+.section {
+  padding: 110px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 55px;
+}
+
+.section-heading .eyebrow {
+  justify-content: center;
+}
+
+.section-heading h2 {
+  font-family: var(--serif);
+  font-size: clamp(37px, 4vw, 54px);
+  font-weight: 400;
+  margin-top: 20px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
 .products {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
 }
-.product {
-  background: var(--white);
-  padding: 18px;
+
+.product-card {
+  background: var(--surface);
+  padding: 14px;
+  border: 1px solid var(--line);
+  transition: transform .35s, box-shadow .35s;
 }
-.product-image {
-  min-height: 200px;
-  background: #eee6da;
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+
+.product-art {
+  min-height: 260px;
+  padding: 25px;
+  background: #eee8dd;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 25px;
 }
-.product-image div {
-  background: var(--white);
+
+.art-sheet {
   width: 100%;
-  padding: 22px;
-  text-align: center;
-  box-shadow: 0 10px 25px #0000000c;
+  max-width: 240px;
+  min-height: 190px;
+  background: var(--surface);
+  padding: 23px;
+  box-shadow: 0 15px 40px rgba(58,45,29,.08);
 }
-.product-image strong {
-  display: block;
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  margin-bottom: 10px;
+
+.art-logo {
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--gold);
 }
-.product h3 { margin-top: 20px; font-size: 16px; }
-.product p { color: var(--muted); font-size: 12px; margin-top: 8px; line-height: 1.7; }
-.price { margin-top: 17px; font-weight: 600; }
-.product a {
-  display: block;
-  text-align: center;
-  text-decoration: none;
-  color: white;
-  background: var(--ink);
-  padding: 14px;
-  margin-top: 16px;
-  font-size: 10px;
-  letter-spacing: 2px;
+
+.art-title {
+  font-family: var(--serif);
+  font-size: 27px;
+  margin-top: 15px;
 }
-.about {
-  background: #e9e1d5;
-  text-align: center;
+
+.art-line {
+  height: 1px;
+  background: var(--line);
+  margin: 14px 0;
 }
-.about p {
-  max-width: 650px;
-  margin: 20px auto 0;
-  line-height: 1.9;
-  color: var(--muted);
-}
-footer {
-  padding: 40px 8%;
+
+.art-stat {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+  font-size: 9px;
+  margin-top: 12px;
+}
+
+.art-bar {
+  height: 5px;
+  background: var(--surface2);
+  margin-top: 9px;
+}
+
+.art-bar span {
+  display: block;
+  width: 65%;
+  height: 100%;
+  background: var(--gold);
+}
+
+.product-info { padding: 21px 10px 12px; }
+
+.product-category {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.product-info h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.product-info p {
   color: var(--muted);
   font-size: 11px;
+  line-height: 1.8;
+  margin-top: 10px;
+  min-height: 42px;
 }
-@media(max-width:750px) {
-  header { height: auto; padding: 24px 6%; flex-direction: column; gap: 20px; }
-  nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
-  nav a { font-size: 9px; }
-  .hero { grid-template-columns: 1fr; padding: 70px 7%; gap: 40px; }
-  .products { grid-template-columns: 1fr; }
-  section { padding: 65px 7%; }
-  h2 { font-size: 34px; }
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.coming {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.text-link {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.text-link:hover { color: var(--gold); }
+
+.feature-section {
+  background: #eee8dd;
+}
+
+.feature-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 85px;
+  align-items: center;
+}
+
+.feature-visual {
+  padding: 35px;
+  background: #e3d8c8;
+}
+
+.feature-paper {
+  background: var(--surface);
+  padding: 35px;
+  box-shadow: var(--shadow);
+}
+
+.feature-paper h3 {
+  font-family: var(--serif);
+  font-size: 31px;
+  font-weight: 400;
+}
+
+.feature-paper p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.feature-list {
+  margin-top: 30px;
+}
+
+.feature-list div {
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.feature-list span:last-child { color: var(--gold); }
+
+.feature-copy h2 {
+  font-family: var(--serif);
+  font-size: clamp(38px, 4vw, 55px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-top: 22px;
+}
+
+.feature-copy > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  margin-top: 20px;
+}
+
+.benefits {
+  margin-top: 30px;
+}
+
+.benefit {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.benefit-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.benefit strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.benefit p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+  line-height: 1.7;
+}
+
+.philosophy {
+  text-align: center;
+  padding: 125px 8%;
+}
+
+.philosophy blockquote {
+  font-family: var(--serif);
+  font-size: clamp(38px, 6vw, 70px);
+  line-height: 1.2;
+  max-width: 850px;
+  margin: 25px auto;
+  font-weight: 400;
+}
+
+.philosophy blockquote em { color: var(--gold); }
+
+.philosophy p {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.cta {
+  margin: 0 7% 90px;
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 85px 25px;
+}
+
+.cta .eyebrow { justify-content: center; color: var(--gold-light); }
+.cta .eyebrow::before { background: var(--gold-light); }
+
+.cta h2 {
+  font-family: var(--serif);
+  font-size: clamp(38px, 5vw, 57px);
+  font-weight: 400;
+  margin-top: 22px;
+}
+
+.cta p {
+  color: #c1b9ad;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.cta .btn {
+  margin-top: 30px;
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--surface);
+}
+
+.cta .btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: white;
+}
+
+.footer {
+  padding: 55px 8% 25px;
+  background: #eee8dd;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 45px;
+}
+
+.footer-brand p {
+  max-width: 300px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+  margin-top: 17px;
+}
+
+.footer-column h4 {
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.footer-column a {
+  display: block;
+  text-decoration: none;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 13px;
+}
+
+.footer-column a:hover { color: var(--gold); }
+
+.footer-bottom {
+  border-top: 1px solid #dcd2c4;
+  padding-top: 23px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(35,31,26,.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+  background: var(--surface);
+  max-width: 470px;
+  width: 100%;
+  padding: 40px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.modal-close {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  background: none;
+  border: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.modal-content h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 34px;
+  margin-top: 17px;
+}
+
+.modal-content p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 14px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:900px) {
+  .hero { gap: 35px; padding-left: 6%; padding-right: 6%; }
+  .nav { gap: 17px; }
+  .nav a { font-size: 9px; }
+  .products { gap: 14px; }
+  .product-art { min-height: 220px; }
+  .feature-layout { gap: 40px; }
+}
+
+@media(max-width:700px) {
+  .header { height: 72px; padding: 0 6%; }
+  .logo { font-size: 21px; }
+  .menu-toggle { display: block; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+  .nav.open { display: flex; }
+  .nav a { font-size: 11px; }
+  .nav .nav-cta { text-align: center; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 75px 7%;
+    gap: 55px;
+  }
+  .hero h1 { font-size: 59px; }
+  .hero-visual { min-height: 390px; padding: 22px; }
+  .dashboard { padding: 22px; }
+  .float-card { right: -5px; }
+  .trust-strip { gap: 25px; padding: 28px 5%; }
+  .trust-item { width: 40%; }
+  .section { padding: 80px 7%; }
+  .products { grid-template-columns: 1fr; gap: 25px; }
+  .product-art { min-height: 270px; }
+  .feature-layout { grid-template-columns: 1fr; }
+  .feature-copy { order: -1; }
+  .feature-visual { padding: 20px; }
+  .philosophy { padding: 90px 7%; }
+  .cta { margin: 0 4% 65px; padding: 70px 20px; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 35px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer { padding: 45px 7% 25px; }
+  .footer-bottom { flex-direction: column; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
 }
 </style>
 </head>
+
 <body>
 
-<header>
-  <div class="logo">ORGANIVA.</div>
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#shop">SHOP</a>
-    <a href="#about">ABOUT</a>
-    <a href="#contact">CONTACT</a>
+<div class="announcement">
+  DIGITAL TOOLS FOR A MORE INTENTIONAL LIFE
+</div>
+
+<header class="header">
+  <a href="#home" class="logo">ORGANIVA<span>.</span></a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+  <nav class="nav" id="nav">
+    <a href="#home">Home</a>
+    <a href="#shop">Collection</a>
+    <a href="#story">Our Story</a>
+    <a href="#contact">Contact</a>
+    <a href="#shop" class="nav-cta">Explore Shop</a>
   </nav>
 </header>
 
 <main>
+
 <section class="hero" id="home">
-  <div>
-    <div class="eyebrow">A MORE ORGANIZED LIFE</div>
-    <h1>Make room<br>for what<br>matters.</h1>
-    <p>Thoughtfully designed digital planners to bring clarity to your finances, goals and everyday life.</p>
-    <a class="btn" href="#shop">EXPLORE PRODUCTS</a>
+  <div class="hero-copy-area reveal">
+    <div class="eyebrow">The art of organization</div>
+
+    <h1>Make space<br>for what <em>matters.</em></h1>
+
+    <p class="hero-copy">
+      A thoughtful collection of digital planners designed to bring
+      simplicity, intention and clarity into your everyday life.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#shop" class="btn btn-dark">Explore collection ↗</a>
+      <a href="#story" class="btn btn-outline">Discover ORGANIVA</a>
+    </div>
+
+    <div class="hero-note">
+      MINDFUL DESIGN &nbsp;·&nbsp; PRACTICAL SYSTEMS &nbsp;·&nbsp; DIGITAL LIVING
+    </div>
   </div>
-  <div class="visual">
-    <div class="mockup">
-      <small>YOUR FINANCIAL OVERVIEW</small>
-      <h3>Savings Tracker</h3>
-      <p>Holiday Fund</p>
-      <div class="progress"><span></span></div>
-      <div class="mock-row"><span>Saved</span><strong>1,300 zł</strong></div>
-      <div class="mock-row"><span>Target</span><strong>2,000 zł</strong></div>
-      <div class="mock-row"><span>Progress</span><strong>65%</strong></div>
+
+  <div class="hero-visual reveal">
+    <div class="visual-decoration"></div>
+
+    <div class="dashboard">
+      <div class="dash-top">
+        <div class="dash-brand">ORGANIVA.</div>
+        <div class="dash-tag">YOUR FINANCES</div>
+      </div>
+
+      <div class="dash-heading">Savings overview</div>
+      <div class="dash-sub">A little progress every day.</div>
+
+      <div class="dash-total">
+        <small>TOTAL SAVED</small>
+        <strong>2,450 zł</strong>
+        <span>YOUR SAVINGS JOURNEY</span>
+      </div>
+
+      <div class="goal">
+        <div class="goal-info">
+          <span>Travel fund</span>
+          <span>65%</span>
+        </div>
+        <div class="track"><span style="width:65%"></span></div>
+      </div>
+
+      <div class="goal">
+        <div class="goal-info">
+          <span>New laptop</span>
+          <span>40%</span>
+        </div>
+        <div class="track"><span style="width:40%"></span></div>
+      </div>
+
+      <div class="dash-bottom">
+        <span>PLAN WITH PURPOSE</span>
+        <span>01 / ORGANIVA</span>
+      </div>
+    </div>
+
+    <div class="float-card">
+      YOUR NEXT GOAL
+      <strong>5,000 zł</strong>
     </div>
   </div>
 </section>
 
-<section id="shop">
-  <div class="section-head">
-    <div class="eyebrow">THE ORGANIVA COLLECTION</div>
-    <h2>Designed for your life.</h2>
-    <p>Simple tools. Clear goals. Better habits.</p>
+<div class="trust-strip">
+  <div class="trust-item">
+    <strong>01</strong>
+    Thoughtful design
+  </div>
+  <div class="trust-item">
+    <strong>02</strong>
+    Simple systems
+  </div>
+  <div class="trust-item">
+    <strong>03</strong>
+    Clear priorities
+  </div>
+  <div class="trust-item">
+    <strong>04</strong>
+    Everyday purpose
+  </div>
+</div>
+
+<section class="section" id="shop">
+  <div class="section-heading reveal">
+    <div class="eyebrow">The collection</div>
+    <h2>Designed to simplify.</h2>
+    <p>
+      Digital tools for your finances, plans and personal goals.
+      Everything you need, without unnecessary complexity.
+    </p>
   </div>
 
   <div class="products">
-    <article class="product">
-      <div class="product-image"><div><strong>Savings</strong><small>TRACK YOUR GOALS</small></div></div>
-      <h3>Savings Tracker</h3>
-      <p>Track your savings, organize your goals and follow your progress.</p>
-      <div class="price">Coming soon</div>
-      <a href="#contact">DISCOVER</a>
+
+    <article class="product-card reveal">
+      <div class="product-art">
+        <div class="art-sheet">
+          <div class="art-logo">ORGANIVA / 001</div>
+          <div class="art-title">Savings<br>Tracker</div>
+          <div class="art-line"></div>
+          <div class="art-stat"><span>YOUR GOAL</span><strong>5,000 zł</strong></div>
+          <div class="art-bar"><span></span></div>
+          <div class="art-stat"><span>YOUR PROGRESS</span><span>65%</span></div>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Finance / 001</div>
+        <h3>Savings Tracker</h3>
+        <p>Set meaningful savings goals, track every deposit and see your progress clearly.</p>
+        <div class="product-bottom">
+          <span class="coming">Coming soon</span>
+          <button class="text-link" data-product="savings">DISCOVER ↗</button>
+        </div>
+      </div>
     </article>
-    <article class="product">
-      <div class="product-image"><div><strong>Monthly</strong><small>MASTER YOUR MONEY</small></div></div>
-      <h3>Monthly Budget Planner</h3>
-      <p>Understand your income, expenses and monthly budget.</p>
-      <div class="price">Coming soon</div>
-      <a href="#contact">COMING SOON</a>
+
+    <article class="product-card reveal">
+      <div class="product-art">
+        <div class="art-sheet">
+          <div class="art-logo">ORGANIVA / 002</div>
+          <div class="art-title">Monthly<br>Budget</div>
+          <div class="art-line"></div>
+          <div class="art-stat"><span>INCOME</span><strong>6,000 zł</strong></div>
+          <div class="art-stat"><span>EXPENSES</span><strong>3,200 zł</strong></div>
+          <div class="art-stat"><span>SAVINGS</span><strong>2,800 zł</strong></div>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Finance / 002</div>
+        <h3>Monthly Budget Planner</h3>
+        <p>Understand your spending, organize your income and create a more intentional budget.</p>
+        <div class="product-bottom">
+          <span class="coming">Coming soon</span>
+          <button class="text-link" data-product="budget">DISCOVER ↗</button>
+        </div>
+      </div>
     </article>
-    <article class="product">
-      <div class="product-image"><div><strong>Wedding</strong><small>PLAN WITH EASE</small></div></div>
-      <h3>Wedding Budget Planner</h3>
-      <p>Keep wedding expenses, plans and details organized.</p>
-      <div class="price">Coming soon</div>
-      <a href="#contact">COMING SOON</a>
+
+    <article class="product-card reveal">
+      <div class="product-art">
+        <div class="art-sheet">
+          <div class="art-logo">ORGANIVA / 003</div>
+          <div class="art-title">Wedding<br>Planner</div>
+          <div class="art-line"></div>
+          <div class="art-stat"><span>YOUR BUDGET</span><strong>35,000 zł</strong></div>
+          <div class="art-bar"><span style="width:45%"></span></div>
+          <div class="art-stat"><span>PLANNING</span><span>45%</span></div>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Planning / 003</div>
+        <h3>Wedding Budget Planner</h3>
+        <p>Bring your wedding expenses, guest list and plans together in one organized place.</p>
+        <div class="product-bottom">
+          <span class="coming">Coming soon</span>
+          <button class="text-link" data-product="wedding">DISCOVER ↗</button>
+        </div>
+      </div>
     </article>
+
   </div>
 </section>
 
-<section class="about" id="about">
-  <div class="eyebrow">OUR PHILOSOPHY</div>
-  <h2>Less chaos. More clarity.</h2>
-  <p>ORGANIVA creates simple, elegant digital tools that help you take control of your plans, your money and your everyday decisions.</p>
+<section class="section feature-section">
+  <div class="feature-layout">
+    <div class="feature-visual reveal">
+      <div class="feature-paper">
+        <div class="art-logo">ORGANIVA / YOUR PERSONAL SYSTEM</div>
+        <h3>Your goals.<br>Your progress.</h3>
+        <p>Small steps create meaningful progress.</p>
+        <div class="feature-list">
+          <div><span>Travel fund</span><span>65%</span></div>
+          <div><span>Emergency fund</span><span>30%</span></div>
+          <div><span>Personal goal</span><span>80%</span></div>
+          <div><span>New experience</span><span>45%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-copy reveal">
+      <div class="eyebrow">A better everyday system</div>
+      <h2>Clarity begins with the little things.</h2>
+      <p>
+        You don't need complicated systems to make progress.
+        You need simple tools that help you understand where you are
+        and where you want to go.
+      </p>
+
+      <div class="benefits">
+        <div class="benefit">
+          <div class="benefit-icon">✦</div>
+          <div>
+            <strong>Purposeful simplicity</strong>
+            <p>Clean layouts that make everyday planning easier.</p>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <div class="benefit-icon">✦</div>
+          <div>
+            <strong>Clear progress</strong>
+            <p>Keep your goals visible and your priorities organized.</p>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <div class="benefit-icon">✦</div>
+          <div>
+            <strong>Designed for real life</strong>
+            <p>Practical digital tools made to fit into your routine.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
+
+<section class="philosophy" id="story">
+  <div class="eyebrow" style="justify-content:center">The ORGANIVA philosophy</div>
+  <blockquote>
+    Less chaos.<br>
+    <em>More clarity.</em>
+  </blockquote>
+  <p>LESS DISTRACTION. MORE INTENTION. BETTER EVERYDAY SYSTEMS.</p>
+</section>
+
+<section class="cta" id="contact">
+  <div class="eyebrow">A more intentional life starts here</div>
+  <h2>Make your next step<br>your best one.</h2>
+  <p>Explore thoughtful tools designed to help you organize what matters.</p>
+  <a href="#shop" class="btn">Explore the collection ↗</a>
+</section>
+
 </main>
 
-<footer id="contact">
-  <div>© 2026 ORGANIVA. All rights reserved.</div>
-  <div>Thoughtfully made for everyday life.</div>
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#home" class="logo">ORGANIVA<span>.</span></a>
+      <p>
+        Thoughtfully designed digital tools for a clearer,
+        simpler and more organized everyday life.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h4>EXPLORE</h4>
+      <a href="#home">Home</a>
+      <a href="#shop">Collection</a>
+      <a href="#story">Our philosophy</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>INFORMATION</h4>
+      <a href="#contact">Contact</a>
+      <a href="#shop">Products</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> ORGANIVA. All rights reserved.</span>
+    <span>LESS CHAOS. MORE CLARITY.</span>
+  </div>
 </footer>
+
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="eyebrow">ORGANIVA COLLECTION</div>
+    <h2 id="modalTitle">Product details</h2>
+    <p id="modalDescription"></p>
+    <p><strong>Availability:</strong> Coming soon. This product is currently being prepared.</p>
+    <button class="btn btn-dark" id="modalDone" style="margin-top:24px">BACK TO COLLECTION</button>
+  </div>
+</div>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const nav = document.getElementById('nav');
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = nav.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.textContent = isOpen ? '×' : '☰';
+});
+
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  });
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const productInfo = {
+  savings: {
+    title: 'Savings Tracker',
+    description: 'A practical savings system designed to help you set financial goals, record deposits and withdrawals, and follow your progress. The bilingual Polish and English spreadsheet is currently in preparation.'
+  },
+  budget: {
+    title: 'Monthly Budget Planner',
+    description: 'A simple way to organize your monthly income, expenses and savings. This digital planner is planned for a future ORGANIVA collection.'
+  },
+  wedding: {
+    title: 'Wedding Budget Planner',
+    description: 'A thoughtful planning tool for organizing wedding expenses, guest lists and important details. This product is planned for a future ORGANIVA collection.'
+  }
+};
+
+const modal = document.getElementById('productModal');
+
+document.querySelectorAll('[data-product]').forEach(button => {
+  button.addEventListener('click', () => {
+    const product = productInfo[button.dataset.product];
+    document.getElementById('modalTitle').textContent = product.title;
+    document.getElementById('modalDescription').textContent = product.description;
+    modal.classList.add('active');
+  });
+});
+
+function closeModal() {
+  modal.classList.remove('active');
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalDone').addEventListener('click', closeModal);
+
+modal.addEventListener('click', event => {
+  if (event.target === modal) closeModal();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeModal();
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
 
 </body>
 </html>
